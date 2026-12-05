@@ -71,8 +71,10 @@ function playGame() {
     if (roundCount == 5) {
         if (humanScore > computerScore) {
             return "Game Over. Human wins!";
-        } else {
+        } else if (computerScore > humanScore) {
             return "Game Over. Computer wins!";
+        } else {
+            return "Game Over. Tie!"
         }
     }
 }
