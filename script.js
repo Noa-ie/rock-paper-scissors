@@ -28,9 +28,11 @@ function playGame() {
     let roundCount = 0;
 
     function playRound(humanChoice, computerChoice) {
+        roundCount++;
+        console.log("Round count: " + roundCount);
         if (humanSelection == computerSelection) {
             console.log("humanSelection = ", humanSelection);
-            console.log("computerSelection = ", computerSelection);
+            //console.log("computerSelection = ", computerSelection);
             return `Tie! Both drew ${humanSelection}.\nHuman score = ${humanScore}\nComputer score = ${computerScore}`;
     
         } else if (humanSelection == "Rock" && computerSelection == "Scissors") {
@@ -57,13 +59,22 @@ function playGame() {
         }
     }
 
-    ++roundCount;
-    console.log("Round count: ", roundCount);
-    
     const humanSelection = getHumanChoice();
     const computerSelection = getComputerChoice();
 
     console.log(playRound(humanSelection, computerSelection));
+    console.log(playRound(humanSelection, computerSelection));
+    console.log(playRound(humanSelection, computerSelection));
+    console.log(playRound(humanSelection, computerSelection));
+    console.log(playRound(humanSelection, computerSelection));
+
+    if (roundCount == 5) {
+        if (humanScore > computerScore) {
+            return "Game Over. Human wins!";
+        } else {
+            return "Game Over. Computer wins!";
+        }
+    }
 }
 
 console.log(playGame());
